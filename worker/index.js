@@ -4,16 +4,17 @@
 // - Redirects between the domains (hosts.js): noamroger.fr to www, the former
 //   noamroger.fr/en/… addresses to noamroger.dev. Decided here, before
 //   anything of the site is looked at.
-// - /api/github: neutral GitHub totals for the pages (github.js).
+// - /api/github: neutral GitHub totals for the pages, read from D1 (github.js).
 // - /api/hit: anonymous visit statistics, reported by the pages (stats.js).
 // - A few endpoints for visitors who come with curl (ops.js).
 // - Everything else: the static Astro build, French on www.noamroger.fr and
 //   English on noamroger.dev (site.js).
 //
-// A cron purges the old statistics (wrangler.jsonc `triggers`).
+// An hourly cron (wrangler.jsonc `triggers`) fetches the GitHub data and
+// purges the old statistics.
 
 import { ADMIN_HOST, handleAdmin } from './admin.js';
-import { handleGitHubStats } from './github.js';
+import { handleGitHubStats, refreshGitHubStats } from './github.js';
 import { withSecurityHeaders } from './headers.js';
 import { FRENCH, redirectOf, siteOf } from './hosts.js';
 import { handleOps } from './ops.js';
@@ -46,6 +47,7 @@ export default {
 	},
 
 	async scheduled(controller, env, ctx) {
+		ctx.waitUntil(refreshGitHubStats(env));
 		ctx.waitUntil(purge(env));
 	},
 };

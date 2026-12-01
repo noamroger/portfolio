@@ -164,13 +164,20 @@ push tient compte des dépôts de Noam et de tous ceux où il a commité sur
 l'année, y compris chez d'autres (un fork compte pour le projet d'origine) :
 pour ceux-là, c'est la date de son propre dernier commit. Il
 interroge l'API GraphQL de GitHub avec le secret `GITHUB_TOKEN` du Worker
-(token fine-grained, tous les dépôts, permission Metadata en lecture seule) et
-met la réponse en cache 1 minute au bord, jamais dans le navigateur (no-store) ; la page la redemande à chaque navigation (au plus une fois par minute) et quand l'onglet revient au premier plan. Les dépôts privés ne sont que comptés : ni
-nom ni lien ne sortent du Worker. Sans token, la route répond 503 et
+(token fine-grained, tous les dépôts, permission Metadata en lecture seule).
+
+GitHub n'est jamais appelé pendant qu'un visiteur attend : un cron horaire
+(`triggers` dans `wrangler.jsonc`) récupère les données, construit le JSON final
+et l'enregistre dans D1 (table `github_stats`, `migrations/0002_github.sql`).
+La route ne fait que lire cette ligne, la garde 1 minute au bord et jamais dans
+le navigateur (no-store) ; la page la redemande à chaque navigation (au plus une
+fois par minute) et quand l'onglet revient au premier plan. Si la copie a plus
+de 90 minutes ou n'existe pas encore (premier déploiement), la visite reçoit ce
+qui est stocké et un rafraîchissement part en arrière-plan, au plus un toutes
+les 5 minutes. Un échec garde la copie précédente ; sa cause n'apparaît que dans
+les logs du Worker. Les dépôts privés ne sont que comptés : ni nom ni lien ne
+sortent du Worker. Sans données, la route répond `{"error":"unavailable"}` et
 `src/scripts/github-stats.ts` laisse les blocs `[data-gh-block]` masqués.
-Une erreur (token absent, GitHub en panne) est mise en cache 60 secondes pour
-ne pas épuiser le quota du token ; sa cause n'apparaît que dans les logs du
-Worker, la réponse publique reste `{"error":"unavailable"}`.
 
 ## Statistiques de visite
 
@@ -198,7 +205,7 @@ navigateur des visiteurs.
   vaut que pour `noamroger.fr` : ouvrir une fois
   `https://www.noamroger.dev/api/hit/ignore` le pose aussi pour le site anglais.
 - **Rétention** : 90 jours. Un cron (`triggers` dans `wrangler.jsonc`) purge
-  chaque nuit ce qui est plus ancien.
+  chaque heure ce qui est plus ancien.
 - **Tableau de bord** : `worker/admin.js`, sur `https://admin.noamroger.fr`,
   rendu côté serveur et sans aucun script. Le filtre `--site` (`?site=fr` ou
   `?site=dev`) limite tous les chiffres à un site, et `sites.log` compare les
