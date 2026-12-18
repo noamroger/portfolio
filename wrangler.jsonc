@@ -22,28 +22,11 @@
 		{ "pattern": "noamroger.fr", "custom_domain": true },
 		{ "pattern": "www.noamroger.fr", "custom_domain": true },
 		{ "pattern": "noamroger.dev", "custom_domain": true },
-		{ "pattern": "www.noamroger.dev", "custom_domain": true },
-		// The private dashboard of the visit statistics (worker/admin.js).
-		{ "pattern": "admin.noamroger.fr", "custom_domain": true }
+		{ "pattern": "www.noamroger.dev", "custom_domain": true }
 	],
-	// Anonymous visit statistics (worker/stats.js) and the stored GitHub data
-	// (worker/github.js). The schema is in migrations/:
-	// `npx wrangler d1 migrations apply portfolio-stats --remote`.
-	"d1_databases": [
-		{
-			"binding": "STATS",
-			"database_name": "portfolio-stats",
-			"database_id": "d3a3fd02-a6de-4eec-a29f-dcaff93ccf5b",
-			"migrations_dir": "migrations"
-		}
-	],
-	// Every hour: the GitHub data of /api/github is fetched and stored in D1
-	// (worker/github.js), and the statistics older than 90 days and the salts
-	// of past days are purged (cheap, and right after midnight in Paris in
-	// summer as in winter).
-	"triggers": { "crons": ["0 * * * *"] },
-	// The dashboard also needs the ADMIN_PASSWORD secret, set by hand:
-	// `npx wrangler secret put ADMIN_PASSWORD`. Without it, it stays closed.
+	// No cron left: an empty list removes the former hourly trigger on deploy
+	// (leaving `triggers` out would keep it).
+	"triggers": { "crons": [] },
 	// Turnstile site key (public). These are runtime vars, so the Astro build
 	// can't see them on its own: astro.config.mjs reads this value and inlines
 	// it into the contact page. A PUBLIC_TURNSTILE_SITE_KEY build variable wins.

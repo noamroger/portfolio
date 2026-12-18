@@ -4,7 +4,7 @@
 // - Videos need byte ranges, which static assets don't serve (worker/range.js).
 // - noamroger.dev serves at its root what the build emits under /en
 //   (dist/en/about/ is noamroger.dev/about/). What has no English twin is
-//   shared by both domains: /_astro/, the images, /fonts.json…
+//   shared by both domains: /_astro/, the images…
 // - English pages need the English 404. `not_found_handling: "404-page"` looks
 //   for a 404.html file, and Astro emits the English one as /en/404/index.html,
 //   so every miss would otherwise get the French page.

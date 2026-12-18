@@ -28,9 +28,6 @@ const hasEnglishPrefix = (pathname) => pathname === ENGLISH_PREFIX || pathname.s
 /** The site a host name stands for, or null for a preview. */
 export const siteOf = (hostname) => SITES[hostname] ?? null;
 
-/** Own domains, for the statistics: a visitor coming from one is not a referral. */
-export const isOwnDomain = (host) => ['noamroger.fr', 'noamroger.dev'].some((domain) => host === domain || host.endsWith(`.${domain}`));
-
 /**
  * The address a request must be sent to instead, in a single hop, or null.
  * - noamroger.fr and noamroger.dev go to their www host.

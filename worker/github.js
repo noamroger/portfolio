@@ -1,22 +1,23 @@
 // GET /api/github: neutral, aggregated GitHub activity for the site.
 //
-// GitHub is never called while a visitor waits. An hourly cron (wrangler.jsonc
-// `triggers`) asks GitHub, builds the final JSON and stores it in D1
-// (table github_stats, migrations/0002_github.sql). The route only reads that
-// row, keeps it a minute at the edge, and sends it as it is. Browsers never
-// keep it (no-store): a phone tab reopened days later must not show an old date.
+// No database: the final JSON is kept in the Cloudflare cache of each data
+// center (Cache API), with the time it was fetched. Younger than FRESH_SECONDS,
+// it is served as it is. Older, it is still served and a refresh starts in the
+// background, so a visitor only waits for GitHub when that data center has no
+// copy at all (first visit after a deploy or an eviction). Browsers never keep
+// it (no-store): a phone tab reopened days later must not show an old date.
 //
 // The GitHub token (GITHUB_TOKEN, a Worker secret) never leaves the server and
 // private repositories are only ever counted: their name, URL and description
-// are dropped before anything is stored.
+// are dropped before anything is cached.
 
-const EDGE_SECONDS = 60;
-// Past this age the cron has missed a run (deploy, GitHub outage): the first
-// visit serves the stored copy anyway and starts a refresh in the background.
-const STALE_SECONDS = 90 * 60;
-// Two background refreshes never start within this delay of each other, so a
-// GitHub outage or a bad token cannot burn the token's quota.
-const RETRY_SECONDS = 5 * 60;
+const FRESH_SECONDS = 10 * 60;
+// How long the cache keeps a copy at all: a stale copy beats no data when
+// GitHub is down or the token expired.
+const KEEP_SECONDS = 7 * 24 * 60 * 60;
+// After a failed refresh, no new attempt from this isolate before this delay,
+// so a GitHub outage or a bad token cannot burn the token's quota.
+const RETRY_SECONDS = 2 * 60;
 const RECENT_COUNT = 5;
 const TOP_LANGUAGES = 5;
 
@@ -190,67 +191,49 @@ async function fetchStats(token) {
 }
 
 const now = () => Math.floor(Date.now() / 1000);
+const FETCHED_AT = 'X-Fetched-At';
+const cacheKeyOf = (request) => new Request(new URL('/api/github', request.url).toString());
 
-// Same statement as migrations/0002_github.sql: the Worker creates its table on
-// its first refresh, so a deploy needs no manual migration.
-const CREATE_TABLE = `CREATE TABLE IF NOT EXISTS github_stats (
-	id INTEGER PRIMARY KEY CHECK (id = 1),
-	body TEXT,
-	fetched_at INTEGER,
-	attempted_at INTEGER NOT NULL
-)`;
+// One refresh at a time per isolate, and a pause after a failure.
+let refreshing = null;
+let failedAt = 0;
 
-/**
- * Asks GitHub and stores the result. Called by the cron, and in the background
- * by the route when the stored copy is missing or stale. A failure keeps the
- * previous copy: the site goes on showing the last known data.
- */
-export async function refreshGitHubStats(env) {
-	const db = env.STATS;
-	if (!db) return;
-	const startedAt = now();
-	await db.prepare(CREATE_TABLE).run();
-	await db
-		.prepare('INSERT INTO github_stats (id, attempted_at) VALUES (1, ?1) ON CONFLICT (id) DO UPDATE SET attempted_at = ?1')
-		.bind(startedAt)
-		.run();
-	if (!env.GITHUB_TOKEN) {
-		console.error('GitHub stats failed: GITHUB_TOKEN is not set as a runtime secret of this Worker');
-		return;
-	}
-	try {
-		const body = JSON.stringify(await fetchStats(env.GITHUB_TOKEN));
-		await db.prepare('UPDATE github_stats SET body = ?1, fetched_at = ?2 WHERE id = 1').bind(body, startedAt).run();
-	} catch (error) {
-		// The message never contains the token: it is the HTTP status or
-		// GitHub's own error text.
-		console.error('GitHub stats failed:', String(error?.message ?? error));
-	}
+/** Asks GitHub, caches the result and returns it. Null on failure. */
+function refresh(env, cacheKey) {
+	if (refreshing) return refreshing;
+	if (now() - failedAt < RETRY_SECONDS) return Promise.resolve(null);
+	refreshing = (async () => {
+		try {
+			if (!env.GITHUB_TOKEN) throw new Error('GITHUB_TOKEN is not set as a runtime secret of this Worker');
+			const body = JSON.stringify(await fetchStats(env.GITHUB_TOKEN));
+			const response = new Response(body, {
+				headers: {
+					'Content-Type': 'application/json; charset=utf-8',
+					'Cache-Control': `public, s-maxage=${KEEP_SECONDS}`,
+					[FETCHED_AT]: String(now()),
+				},
+			});
+			await caches.default.put(cacheKey, response.clone());
+			return response;
+		} catch (error) {
+			failedAt = now();
+			// The message never contains the token: it is the HTTP status or
+			// GitHub's own error text.
+			console.error('GitHub stats failed:', String(error?.message ?? error));
+			return null;
+		} finally {
+			refreshing = null;
+		}
+	})();
+	return refreshing;
 }
 
-/**
- * Starts a background refresh unless one started less than RETRY_SECONDS ago.
- * The conditional UPDATE is the lock: of several isolates seeing the same
- * stale row at once, only the one whose UPDATE changed a row goes on.
- */
-async function refreshInBackground(env, row) {
-	const db = env.STATS;
-	const time = now();
-	if (row) {
-		const claim = await db
-			.prepare('UPDATE github_stats SET attempted_at = ?1 WHERE id = 1 AND attempted_at <= ?2')
-			.bind(time, time - RETRY_SECONDS)
-			.run();
-		if (!claim.meta?.changes) return;
-	} else {
-		await db.prepare(CREATE_TABLE).run();
-		const claim = await db
-			.prepare('INSERT INTO github_stats (id, attempted_at) VALUES (1, ?1) ON CONFLICT (id) DO NOTHING')
-			.bind(time)
-			.run();
-		if (!claim.meta?.changes) return;
-	}
-	await refreshGitHubStats(env);
+// What leaves for the browser is never stored there, and keeps no internal header.
+function forBrowser(stored) {
+	const response = new Response(stored.body, stored);
+	response.headers.set('Cache-Control', 'no-store');
+	response.headers.delete(FETCHED_AT);
+	return response;
 }
 
 export async function handleGitHubStats(request, env, ctx) {
@@ -258,47 +241,19 @@ export async function handleGitHubStats(request, env, ctx) {
 		return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
 	}
 
-	const cache = caches.default;
-	const cacheKey = new Request(new URL('/api/github', request.url).toString());
-
-	// What the edge stores says how long the edge keeps it (s-maxage); what
-	// leaves for the browser is never stored there.
-	const forBrowser = (stored) => {
-		const response = new Response(stored.body, stored);
-		response.headers.set('Cache-Control', 'no-store');
-		return response;
-	};
-
-	const cached = await cache.match(cacheKey);
-	if (cached) return forBrowser(cached);
-
-	let row = null;
-	try {
-		row = await env.STATS?.prepare('SELECT body, fetched_at, attempted_at FROM github_stats WHERE id = 1').first();
-	} catch (error) {
-		console.error('GitHub stats: cannot read D1:', String(error?.message ?? error));
+	const cacheKey = cacheKeyOf(request);
+	const cached = await caches.default.match(cacheKey);
+	if (cached) {
+		const age = now() - Number(cached.headers.get(FETCHED_AT) ?? 0);
+		if (age > FRESH_SECONDS) ctx.waitUntil(refresh(env, cacheKey));
+		return forBrowser(cached);
 	}
 
-	if (env.STATS && (!row?.body || now() - row.fetched_at > STALE_SECONDS)) {
-		ctx.waitUntil(refreshInBackground(env, row).catch((error) => console.error('GitHub stats refresh failed:', String(error))));
-	}
+	const fresh = await refresh(env, cacheKey);
+	if (fresh) return forBrowser(fresh);
 
-	// Nothing stored yet (first deploy, missing token): the page hides the
-	// blocks. A 200 on purpose: a browser logs every 4xx/5xx fetch in the
-	// visitor's console, and this is not theirs to see. Kept only briefly at
-	// the edge, so the data shows up as soon as the first refresh lands.
-	if (!row?.body) {
-		const response = Response.json({ error: 'unavailable' }, { headers: { 'Cache-Control': 'public, s-maxage=10' } });
-		ctx.waitUntil(cache.put(cacheKey, response.clone()));
-		return forBrowser(response);
-	}
-
-	const response = new Response(row.body, {
-		headers: {
-			'Content-Type': 'application/json; charset=utf-8',
-			'Cache-Control': `public, s-maxage=${EDGE_SECONDS}`,
-		},
-	});
-	ctx.waitUntil(cache.put(cacheKey, response.clone()));
-	return forBrowser(response);
+	// No data (missing token, GitHub down): the page hides the blocks. A 200
+	// on purpose: a browser logs every 4xx/5xx fetch in the visitor's console,
+	// and this is not theirs to see.
+	return forBrowser(Response.json({ error: 'unavailable' }));
 }
