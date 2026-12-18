@@ -4,11 +4,11 @@ const fr: Translations = {
 	htmlLang: 'fr',
 	meta: {
 		description:
-			'Noam Roger, développeur backend orienté DevOps au Mans : API Node.js et TypeScript, Docker, Linux, apprentissage de Kubernetes.',
-		jobTitle: 'Développeur backend orienté DevOps',
+			'Noam Roger, développeur backend orienté DevOps et réseau au Mans : API Node.js et TypeScript, Docker, Linux, homelab segmenté en VLAN.',
+		jobTitle: 'Développeur backend, DevOps et réseau',
 		ogLocale: 'fr_FR',
 		ogLocaleAlternate: 'en_US',
-		ogImageAlt: 'Noam Roger, développeur backend orienté DevOps, en recherche d\'alternance pour un Master DevOps / Cloud à la rentrée 2027',
+		ogImageAlt: 'Noam Roger, développeur backend orienté DevOps et réseau, en recherche d\'alternance pour la rentrée 2027',
 	},
 	a11y: {
 		skipToContent: 'Aller au contenu',
@@ -25,7 +25,7 @@ const fr: Translations = {
 	},
 	footer: {
 		rights: 'Tous droits réservés.',
-		tagline: 'Développeur backend orienté DevOps. Le Mans, France.',
+		tagline: 'Développeur backend, DevOps et réseau. Le Mans, France.',
 		source: 'Code source',
 		commit: 'Le commit à partir duquel cette page a été construite',
 	},
@@ -35,6 +35,7 @@ const fr: Translations = {
 			languages: 'Langages et runtimes',
 			data: 'Bases de données',
 			infra: 'Infrastructure et DevOps',
+			network: 'Réseau',
 			web: 'Frameworks web',
 		},
 	},
@@ -57,13 +58,13 @@ const fr: Translations = {
 		source: 'Données GitHub, actualisées chaque minute.',
 	},
 	home: {
-		metaTitle: 'Noam Roger | Développeur backend orienté DevOps, Le Mans',
+		metaTitle: 'Noam Roger | Développeur backend, DevOps et réseau, Le Mans',
 		metaDescription:
-			"Noam Roger, étudiant en L3 Informatique au Mans, développeur autodidacte depuis 2019, venu du backend et orienté DevOps. En recherche d'alternance en Master DevOps / Cloud pour la rentrée 2027.",
-		eyebrow: 'Développeur backend · orienté DevOps',
+			"Noam Roger, étudiant en L3 Informatique au Mans, développeur autodidacte depuis 2019, venu du backend et orienté DevOps et réseau. En recherche d'alternance pour la rentrée 2027.",
+		eyebrow: 'Développeur backend · DevOps et réseau',
 		title: "J'écris des API en Node.js, puis je les déploie moi-même.",
 		description:
-			"Étudiant en L3 Informatique au Mans, je développe en autodidacte depuis 2019. Je viens du backend (Node.js, TypeScript, C) et je m'oriente aujourd'hui vers le DevOps : je conteneurise mes projets avec Docker, j'automatise leurs déploiements et j'apprends Kubernetes.",
+			"Étudiant en L3 Informatique au Mans, je développe en autodidacte depuis 2019. Je viens du backend (Node.js, TypeScript, C) et je m'oriente aujourd'hui vers le DevOps : je conteneurise mes projets avec Docker, j'automatise leurs déploiements et j'apprends Kubernetes. Côté réseau, j'ai découpé mon homelab en plusieurs VLAN isolés les uns des autres.",
 		ctaProjects: 'Voir mes projets',
 		ctaContact: 'Me contacter',
 		profile: {
@@ -73,9 +74,10 @@ const fr: Translations = {
 				{ key: 'codingSince', label: 'Développeur depuis', value: '2019, en autodidacte' },
 				{ key: 'backend', label: 'Backend', value: 'Node.js · TypeScript · C' },
 				{ key: 'devops', label: 'DevOps', value: 'Docker · Linux · CI/CD' },
+				{ key: 'network', label: 'Réseau', value: 'VLAN · pare-feu · VPN' },
 				{ key: 'learning', label: 'En apprentissage', value: 'Kubernetes' },
 			],
-			status: 'En recherche d’alternance pour un Master DevOps / Cloud, rentrée 2027',
+			status: 'En recherche d’alternance, rentrée 2027',
 			restart: 'Relancer le terminal',
 		},
 		focusTitle: 'Ce que je fais',
@@ -92,9 +94,9 @@ const fr: Translations = {
 					"Chaque service est empaqueté avec Docker pour tourner de la même façon sur ma machine et en production, et ses déploiements sont automatisés : ce site est construit et mis en ligne à chaque push.",
 			},
 			{
-				title: 'Systèmes et infrastructure',
+				title: 'Réseau et systèmes',
 				description:
-					"Linux au quotidien, machines virtuelles sous Proxmox, programmation C jusqu'aux sockets et au réseau. Prochaine étape : l'orchestration avec Kubernetes.",
+					"Mon homelab est découpé en plusieurs VLAN, avec des règles de pare-feu qui décident de ce qui passe de l'un à l'autre : les services exposés ne voient pas le reste du réseau. Linux au quotidien, machines virtuelles sous Proxmox, et du C jusqu'aux sockets.",
 			},
 		],
 		featuredTitle: 'Quelques projets',
@@ -103,21 +105,22 @@ const fr: Translations = {
 		stackTitle: 'Stack technique',
 		stackIntro: '',
 		ctaTitle: 'Alternance, rentrée 2027',
-		ctaText: "Je postule en Master DevOps / Cloud et il me manque l'entreprise. Si votre équipe fait tourner de l'infra, écrivez-moi.",
+		ctaText: "Je cherche une entreprise pour une alternance à partir de la rentrée 2027. Si votre équipe gère son infra ou son réseau, écrivez-moi.",
 		ctaButton: 'Me contacter',
 	},
 	about: {
-		metaTitle: 'À propos de Noam Roger | Développeur backend et DevOps au Mans',
+		metaTitle: 'À propos de Noam Roger | Développeur backend, DevOps et réseau au Mans',
 		metaDescription:
-			"Le parcours de Noam Roger : étudiant en L3 Informatique au Mans, développeur autodidacte depuis 2019, venu du backend et orienté DevOps / Cloud.",
+			"Le parcours de Noam Roger : étudiant en L3 Informatique au Mans, développeur autodidacte depuis 2019, venu du backend et orienté DevOps et réseau.",
 		eyebrow: 'À propos',
 		heading: 'Je code depuis 2019, en autodidacte.',
-		subtitle: "Aujourd'hui en L3 Informatique au Mans, je passe du backend au DevOps.",
+		subtitle: "Aujourd'hui en L3 Informatique au Mans, je passe du backend à l'infrastructure : DevOps et réseau.",
 		journeyTitle: 'Parcours',
 		journey: [
 			"J'ai commencé à programmer seul en 2019, avec des bots Discord en Node.js. L'un d'eux, Gaulia Musique, a été ajouté à plus de 800 serveurs. Sont venus ensuite des projets plus structurés, autour d'API et de bases de données.",
 			"Je suis aujourd'hui en L3 Informatique au Mans, où je travaille aussi la programmation système en C. En parallèle, je me suis intéressé à ce qui se passe après le code : comment un service est empaqueté, déployé et maintenu en marche. Je conteneurise mes projets avec Docker, j'automatise leurs déploiements, je fais tourner mes machines sous Linux et Proxmox, et j'apprends Kubernetes.",
-			"Prochaine étape : un Master spécialisé en ingénierie DevOps / Cloud, en alternance à partir de la rentrée 2027.",
+			"Le homelab m'a aussi fait passer au réseau. Je l'ai segmenté en plusieurs VLAN, chacun avec son rôle, et le pare-feu filtre ce qui circule entre eux : si un service exposé est compromis, il ne voit pas le reste. Les machines distantes s'y raccordent par un VPN mesh plutôt que par des ports ouverts.",
+			"Prochaine étape : une alternance à partir de la rentrée 2027.",
 		],
 		approachTitle: 'Ma façon de travailler',
 		approach: [
@@ -197,8 +200,8 @@ const fr: Translations = {
 				imageAlt: "Interface web de Proxmox VE : résumé d'un nœud avec ses conteneurs et machines virtuelles",
 				title: 'Homelab',
 				description:
-					"Mon infrastructure personnelle sous Proxmox : des services conteneurisés avec Docker et déployés automatiquement, exposés derrière un reverse proxy, et des machines reliées entre elles par un réseau VPN mesh. C'est là que je fais mes essais DevOps.",
-				tech: ['Proxmox', 'Docker', 'Reverse proxy', 'VPN mesh', 'Linux'],
+					"Mon infrastructure personnelle sous Proxmox. Le réseau est segmenté en plusieurs VLAN, avec un pare-feu qui filtre le trafic entre eux, pour que les services exposés restent isolés du reste. Les services sont conteneurisés avec Docker et déployés automatiquement derrière un reverse proxy, et les machines distantes sont reliées par un VPN mesh. C'est là que je fais mes essais réseau et DevOps.",
+				tech: ['Proxmox', 'VLAN', 'Pare-feu', 'VPN mesh', 'Docker', 'Reverse proxy'],
 			},
 			californyan: {
 				context: 'Hackathon · 2025',
@@ -243,15 +246,15 @@ const fr: Translations = {
 		},
 	},
 	contact: {
-		metaTitle: 'Contacter Noam Roger | Alternance, backend et DevOps',
+		metaTitle: 'Contacter Noam Roger | Alternance, backend, DevOps et réseau',
 		metaDescription:
-			"Contactez Noam Roger pour une alternance, un projet backend ou DevOps, ou une question technique.",
+			"Contactez Noam Roger pour une alternance, un projet backend, DevOps ou réseau, ou une question technique.",
 		eyebrow: 'Contact',
 		heading: 'Écrivez-moi.',
 		subtitle: "Pour une offre d'alternance, un projet ou une question technique.",
 		infoTitle: 'Autres moyens de me joindre',
 		infoText:
-			"Je recherche une alternance pour un Master spécialisé en ingénierie DevOps / Cloud, à partir de la rentrée 2027.",
+			"Je recherche une alternance à partir de la rentrée 2027.",
 		emailLabel: 'E-mail',
 		githubLabel: 'GitHub',
 		linkedinLabel: 'LinkedIn',

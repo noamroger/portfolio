@@ -12,8 +12,8 @@ const fr = {
 	intro: "Tu ne trouveras pas de secrets ou de tokens qui traînent ici, mais le réflexe d'ouvrir la console fait plaisir à voir. Bonne visite !",
 	next: 'Pour la suite : ',
 	help: ['noam.contact()   comment me joindre', "noam.stack()     ce que j'utilise", 'noam.source()    le code de ce site', 'noam.hunt()      trois flags sont cachés sur le site'],
-	contact: 'contact@noamroger.fr - alternance Master DevOps / Cloud, rentrée 2027.',
-	stack: { Backend: 'Node.js, TypeScript, C', DevOps: 'Docker, Linux, CI/CD', 'En apprentissage': 'Kubernetes', 'Ce site': 'Astro, Cloudflare Workers' } as Record<string, string>,
+	contact: 'contact@noamroger.fr - alternance, rentrée 2027.',
+	stack: { Backend: 'Node.js, TypeScript, C', DevOps: 'Docker, Linux, CI/CD', Réseau: 'VLAN, pare-feu, VPN mesh', 'En apprentissage': 'Kubernetes', 'Ce site': 'Astro, Cloudflare Workers' } as Record<string, string>,
 	hunt: "Le point de départ est dans /humans.txt. Les flags se valident dans le terminal de la page d'accueil : unlock flag{...}",
 };
 
@@ -22,8 +22,8 @@ const en: typeof fr = {
 	intro: 'You will not find secrets or stray tokens here, but the reflex of opening the console is nice to see. Enjoy the visit!',
 	next: 'What next: ',
 	help: ['noam.contact()   how to reach me', 'noam.stack()     what I use', 'noam.source()    the code of this site', 'noam.hunt()      three flags are hidden on the site'],
-	contact: "contact@noamroger.dev - work-study, DevOps / Cloud Master's, September 2027.",
-	stack: { Backend: 'Node.js, TypeScript, C', DevOps: 'Docker, Linux, CI/CD', Learning: 'Kubernetes', 'This site': 'Astro, Cloudflare Workers' },
+	contact: 'contact@noamroger.dev - work-study, September 2027.',
+	stack: { Backend: 'Node.js, TypeScript, C', DevOps: 'Docker, Linux, CI/CD', Networking: 'VLAN, firewall, mesh VPN', Learning: 'Kubernetes', 'This site': 'Astro, Cloudflare Workers' },
 	hunt: 'It starts in /humans.txt. Flags are checked in the home page terminal: unlock flag{...}',
 };
 

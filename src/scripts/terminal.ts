@@ -245,8 +245,8 @@ function kubectl(args: string[], elevated: boolean): string {
 				'  note: |',
 				'    You read the headers, the source and the logs before getting here.',
 				'    That is the kind of curiosity I would like to work with.',
-				'    I am looking for a work-study position (DevOps / Cloud Master,',
-				'    September 2027): contact@noamroger.fr',
+				'    I am looking for a work-study position (September 2027):',
+				'    contact@noamroger.fr',
 			].join('\n');
 		}
 		return forbidden('list', resource);
@@ -605,7 +605,7 @@ async function run(raw: string, shell: Shell, elevated = isRoot()): Promise<stri
 				`Commit:   ${commit || 'unknown'}`,
 				'Shell:    fake-zsh 0.2',
 				`Theme:    ${document.documentElement.dataset.theme ?? 'dark'}`,
-				'Homelab:  Proxmox, Docker, mesh VPN',
+				'Homelab:  Proxmox, VLANs + firewall, Docker, mesh VPN',
 			].join('\n');
 		case 'git':
 			return `commit ${commit || 'unknown'} (HEAD -> main, origin/main)\nThe full log is public: https://github.com/noamroger/portfolio/commits/main`;

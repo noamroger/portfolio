@@ -8,7 +8,7 @@
 const HSTS = 'max-age=31536000';
 
 /** For whoever runs curl -I. Keep in sync with public/_headers. */
-const hiring = (site) => `Work-study wanted, DevOps / Cloud, September 2027 - ${site.email}`;
+const hiring = (site) => `Work-study wanted, September 2027 - ${site.email}`;
 const FLAG = 'flag{curl_dash_i_is_a_reflex}';
 
 /** `site` (hosts.js) gives the contact address of the domain that answers. */

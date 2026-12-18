@@ -2,11 +2,11 @@ const en = {
 	htmlLang: 'en',
 	meta: {
 		description:
-			'Noam Roger, DevOps-minded backend developer in Le Mans, France: Node.js and TypeScript APIs, Docker, Linux, learning Kubernetes.',
-		jobTitle: 'Backend developer, DevOps-minded',
+			'Noam Roger, backend developer into DevOps and networking in Le Mans, France: Node.js and TypeScript APIs, Docker, Linux, a homelab split into VLANs.',
+		jobTitle: 'Backend developer, DevOps and networking',
 		ogLocale: 'en_US',
 		ogLocaleAlternate: 'fr_FR',
-		ogImageAlt: 'Noam Roger, backend developer moving into DevOps, looking for a work-study position for a DevOps / Cloud Master\'s degree starting in 2027',
+		ogImageAlt: 'Noam Roger, backend developer moving into DevOps and networking, looking for a work-study position starting in September 2027',
 	},
 	a11y: {
 		skipToContent: 'Skip to content',
@@ -23,7 +23,7 @@ const en = {
 	},
 	footer: {
 		rights: 'All rights reserved.',
-		tagline: 'Backend developer, DevOps-minded. Le Mans, France.',
+		tagline: 'Backend developer, DevOps and networking. Le Mans, France.',
 		source: 'Source code',
 		commit: 'The commit this page was built from',
 	},
@@ -33,6 +33,7 @@ const en = {
 			languages: 'Languages & runtimes',
 			data: 'Databases',
 			infra: 'Infrastructure & DevOps',
+			network: 'Networking',
 			web: 'Web frameworks',
 		},
 	},
@@ -55,13 +56,13 @@ const en = {
 		source: 'GitHub data, refreshed every minute.',
 	},
 	home: {
-		metaTitle: 'Noam Roger | DevOps-minded backend developer, Le Mans',
+		metaTitle: 'Noam Roger | Backend developer, DevOps and networking, Le Mans',
 		metaDescription:
-			'Noam Roger, third-year computer science student in Le Mans, self-taught developer since 2019, coming from backend and moving into DevOps. Looking for a work-study Master’s in DevOps / Cloud from September 2027.',
-		eyebrow: 'Backend developer · DevOps-minded',
+			'Noam Roger, third-year computer science student in Le Mans, self-taught developer since 2019, coming from backend and moving into DevOps and networking. Looking for a work-study position from September 2027.',
+		eyebrow: 'Backend developer · DevOps & networking',
 		title: 'I write Node.js APIs, then deploy them myself.',
 		description:
-			'Third-year computer science student in Le Mans, self-taught developer since 2019. I come from backend development (Node.js, TypeScript, C) and I am now moving into DevOps: I containerise my projects with Docker, automate their deployments and I am learning Kubernetes.',
+			'Third-year computer science student in Le Mans, self-taught developer since 2019. I come from backend development (Node.js, TypeScript, C) and I am now moving into DevOps: I containerise my projects with Docker, automate their deployments and I am learning Kubernetes. On the network side, I split my homelab into several VLANs isolated from one another.',
 		ctaProjects: 'See my projects',
 		ctaContact: 'Get in touch',
 		profile: {
@@ -71,9 +72,10 @@ const en = {
 				{ key: 'codingSince', label: 'Coding since', value: '2019, self-taught' },
 				{ key: 'backend', label: 'Backend', value: 'Node.js · TypeScript · C' },
 				{ key: 'devops', label: 'DevOps', value: 'Docker · Linux · CI/CD' },
+				{ key: 'network', label: 'Networking', value: 'VLAN · firewall · VPN' },
 				{ key: 'learning', label: 'Learning', value: 'Kubernetes' },
 			],
-			status: 'Looking for a work-study position for a DevOps / Cloud Master’s, September 2027',
+			status: 'Looking for a work-study position, September 2027',
 			restart: 'Restart the terminal',
 		},
 		focusTitle: 'What I do',
@@ -90,9 +92,9 @@ const en = {
 					'Every service is packaged with Docker so it runs the same on my machine and in production, and its deployments are automated: this site is built and shipped on every push.',
 			},
 			{
-				title: 'Systems & infrastructure',
+				title: 'Networking & systems',
 				description:
-					'Linux as a daily environment, virtual machines on Proxmox, C programming down to sockets and networking. Next step: orchestration with Kubernetes.',
+					'My homelab is split into several VLANs, with firewall rules deciding what may cross from one to another: exposed services cannot see the rest of the network. Linux as a daily environment, virtual machines on Proxmox, and C down to sockets.',
 			},
 		],
 		featuredTitle: 'A few projects',
@@ -101,21 +103,22 @@ const en = {
 		stackTitle: 'Technical stack',
 		stackIntro: '',
 		ctaTitle: 'Work-study, September 2027',
-		ctaText: 'I am applying to DevOps / Cloud Master’s programmes and still need the company. If your team runs its own infrastructure, write to me.',
+		ctaText: 'I am looking for a company to host a work-study position from September 2027. If your team runs its own infrastructure or network, write to me.',
 		ctaButton: 'Contact me',
 	},
 	about: {
-		metaTitle: 'About Noam Roger | Backend developer and DevOps, Le Mans',
+		metaTitle: 'About Noam Roger | Backend developer, DevOps and networking, Le Mans',
 		metaDescription:
-			'Background of Noam Roger: computer science student in Le Mans, self-taught developer since 2019, coming from backend and moving towards DevOps / Cloud.',
+			'Background of Noam Roger: computer science student in Le Mans, self-taught developer since 2019, coming from backend and moving towards DevOps and networking.',
 		eyebrow: 'About',
 		heading: 'Self-taught, writing code since 2019.',
-		subtitle: 'Now a third-year computer science student in Le Mans, moving from backend to DevOps.',
+		subtitle: 'Now a third-year computer science student in Le Mans, moving from backend to infrastructure: DevOps and networking.',
 		journeyTitle: 'Background',
 		journey: [
 			'I started programming on my own in 2019 with Discord bots in Node.js. One of them, Gaulia Musique, was added to more than 800 servers. Then came more structured projects, built around APIs and databases.',
 			'I am now in my third year of a computer science degree in Le Mans, where I also work on systems programming in C. Alongside, I took an interest in what happens after the code: how a service is packaged, deployed and kept running. I containerise my projects with Docker, automate their deployments, run my machines on Linux and Proxmox, and I am learning Kubernetes.',
-			'Next step: a Master’s specialised in DevOps / Cloud engineering, as a work-study student from September 2027.',
+			'The homelab also pulled me into networking. I segmented it into several VLANs, each with its own role, and the firewall filters what travels between them: if an exposed service is compromised, it cannot see the rest. Remote machines join it through a mesh VPN rather than open ports.',
+			'Next step: a work-study position from September 2027.',
 		],
 		approachTitle: 'How I work',
 		approach: [
@@ -195,8 +198,8 @@ const en = {
 				imageAlt: 'Proxmox VE web interface: summary of a node with its containers and virtual machines',
 				title: 'Homelab',
 				description:
-					'My personal infrastructure running on Proxmox: services containerized with Docker and deployed automatically, exposed behind a reverse proxy, and machines linked together by a mesh VPN network. It is where I run my DevOps experiments.',
-				tech: ['Proxmox', 'Docker', 'Reverse proxy', 'Mesh VPN', 'Linux'],
+					'My personal infrastructure running on Proxmox. The network is segmented into several VLANs, with a firewall filtering traffic between them, so that exposed services stay isolated from the rest. Services are containerized with Docker and deployed automatically behind a reverse proxy, and remote machines are linked by a mesh VPN. It is where I run my networking and DevOps experiments.',
+				tech: ['Proxmox', 'VLAN', 'Firewall', 'Mesh VPN', 'Docker', 'Reverse proxy'],
 			},
 			californyan: {
 				context: 'Hackathon · 2025',
@@ -241,15 +244,15 @@ const en = {
 		},
 	},
 	contact: {
-		metaTitle: 'Contact Noam Roger | Work-study, backend and DevOps',
+		metaTitle: 'Contact Noam Roger | Work-study, backend, DevOps and networking',
 		metaDescription:
-			'Contact Noam Roger about a work-study position, a backend or DevOps project, or a technical question.',
+			'Contact Noam Roger about a work-study position, a backend, DevOps or networking project, or a technical question.',
 		eyebrow: 'Contact',
 		heading: 'Write to me.',
 		subtitle: 'For a work-study offer, a project or a technical question.',
 		infoTitle: 'Other ways to reach me',
 		infoText:
-			'I am looking for a work-study position for a Master’s specialised in DevOps / Cloud engineering, starting September 2027.',
+			'I am looking for a work-study position starting September 2027.',
 		emailLabel: 'Email',
 		githubLabel: 'GitHub',
 		linkedinLabel: 'LinkedIn',

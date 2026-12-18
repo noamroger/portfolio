@@ -56,7 +56,7 @@ portfolio_last_deploy_timestamp_seconds ${Number.isNaN(deployed) ? 0 : Math.floo
 # HELP coffee_maker_restarts_total Restarts of coffee-maker-api-0. Not a real metric: the pod is not real either.
 # TYPE coffee_maker_restarts_total counter
 coffee_maker_restarts_total 1337
-# HELP work_study_position_wanted 1 while Noam is looking for a work-study position (DevOps / Cloud, September 2027).
+# HELP work_study_position_wanted 1 while Noam is looking for a work-study position (September 2027).
 # TYPE work_study_position_wanted gauge
 work_study_position_wanted{contact="${site.email}"} 1
 `;

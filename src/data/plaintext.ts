@@ -22,7 +22,7 @@ export function humans(locale: Locale): string {
 Developer: Noam Roger
 Site: https://www.noamroger.dev
 Contact: ${contactEmails[locale]}
-Role: Third-year computer science student / Looking for a work-study position, DevOps & Cloud Master's (September 2027)
+Role: Third-year computer science student / Looking for a work-study position (September 2027)
 Location: Le Mans, France
 
 /* THANKS */
@@ -51,7 +51,7 @@ Reverse Proxy & CDN: Cloudflare
 Développeur : Noam Roger
 Site : https://noamroger.fr
 Contact : ${contactEmails[locale]}
-Rôle : Étudiant L3 Informatique / Recherche alternance Master DevOps & Cloud (Rentrée 2027)
+Rôle : Étudiant L3 Informatique / Recherche d'alternance (rentrée 2027)
 Lieu : Le Mans, France
 
 /* MERCI */
