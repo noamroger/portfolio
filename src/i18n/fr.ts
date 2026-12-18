@@ -74,7 +74,7 @@ const fr: Translations = {
 				{ key: 'codingSince', label: 'Développeur depuis', value: '2019, en autodidacte' },
 				{ key: 'backend', label: 'Backend', value: 'Node.js · TypeScript · C' },
 				{ key: 'devops', label: 'DevOps', value: 'Docker · Linux · CI/CD' },
-				{ key: 'network', label: 'Réseau', value: 'VLAN · pare-feu · VPN' },
+				{ key: 'network', label: 'Réseau', value: 'VLAN · iptables · VPN' },
 				{ key: 'learning', label: 'En apprentissage', value: 'Kubernetes' },
 			],
 			status: 'En recherche d’alternance, rentrée 2027',
@@ -96,7 +96,7 @@ const fr: Translations = {
 			{
 				title: 'Réseau et systèmes',
 				description:
-					"Mon homelab est découpé en plusieurs VLAN, avec des règles de pare-feu qui décident de ce qui passe de l'un à l'autre : les services exposés ne voient pas le reste du réseau. Linux au quotidien, machines virtuelles sous Proxmox, et du C jusqu'aux sockets.",
+					"Mon homelab est découpé en plusieurs VLAN, avec des règles iptables posées sur l'hôte Proxmox qui décident de ce qui passe de l'un à l'autre : les services exposés ne voient pas le reste du réseau. Linux au quotidien, machines virtuelles sous Proxmox, et du C jusqu'aux sockets.",
 			},
 		],
 		featuredTitle: 'Quelques projets',
@@ -119,7 +119,7 @@ const fr: Translations = {
 		journey: [
 			"J'ai commencé à programmer seul en 2019, avec des bots Discord en Node.js. L'un d'eux, Gaulia Musique, a été ajouté à plus de 800 serveurs. Sont venus ensuite des projets plus structurés, autour d'API et de bases de données.",
 			"Je suis aujourd'hui en L3 Informatique au Mans, où je travaille aussi la programmation système en C. En parallèle, je me suis intéressé à ce qui se passe après le code : comment un service est empaqueté, déployé et maintenu en marche. Je conteneurise mes projets avec Docker, j'automatise leurs déploiements, je fais tourner mes machines sous Linux et Proxmox, et j'apprends Kubernetes.",
-			"Le homelab m'a aussi fait passer au réseau. Je l'ai segmenté en plusieurs VLAN, chacun avec son rôle, et le pare-feu filtre ce qui circule entre eux : si un service exposé est compromis, il ne voit pas le reste. Les machines distantes s'y raccordent par un VPN mesh plutôt que par des ports ouverts.",
+			"Le homelab m'a aussi fait passer au réseau. Je l'ai segmenté en plusieurs VLAN, chacun avec son rôle. Le filtrage se fait directement sur l'hôte Proxmox, sans VM routeur : des règles iptables chargées au démarrage des interfaces, dans un script post-up de /etc/network/interfaces, décident de ce qui circule entre les VLAN. Si un service exposé est compromis, il ne voit pas le reste. Les machines distantes s'y raccordent par un VPN mesh plutôt que par des ports ouverts.",
 			"Prochaine étape : une alternance à partir de la rentrée 2027.",
 		],
 		approachTitle: 'Ma façon de travailler',
@@ -200,8 +200,8 @@ const fr: Translations = {
 				imageAlt: "Interface web de Proxmox VE : résumé d'un nœud avec ses conteneurs et machines virtuelles",
 				title: 'Homelab',
 				description:
-					"Mon infrastructure personnelle sous Proxmox. Le réseau est segmenté en plusieurs VLAN, avec un pare-feu qui filtre le trafic entre eux, pour que les services exposés restent isolés du reste. Les services sont conteneurisés avec Docker et déployés automatiquement derrière un reverse proxy, et les machines distantes sont reliées par un VPN mesh. C'est là que je fais mes essais réseau et DevOps.",
-				tech: ['Proxmox', 'VLAN', 'Pare-feu', 'VPN mesh', 'Docker', 'Reverse proxy'],
+					"Mon infrastructure personnelle sous Proxmox. Le réseau est segmenté en plusieurs VLAN, filtrés par des règles iptables directement sur l'hôte, pour que les services exposés restent isolés du reste. Les services sont conteneurisés avec Docker et déployés automatiquement derrière un reverse proxy, et les machines distantes sont reliées par un VPN mesh. C'est là que je fais mes essais réseau et DevOps.",
+				tech: ['Proxmox', 'VLAN', 'iptables', 'VPN mesh', 'Docker', 'Reverse proxy'],
 			},
 			californyan: {
 				context: 'Hackathon · 2025',

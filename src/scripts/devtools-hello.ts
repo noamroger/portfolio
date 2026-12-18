@@ -13,7 +13,7 @@ const fr = {
 	next: 'Pour la suite : ',
 	help: ['noam.contact()   comment me joindre', "noam.stack()     ce que j'utilise", 'noam.source()    le code de ce site', 'noam.hunt()      trois flags sont cachés sur le site'],
 	contact: 'contact@noamroger.fr - alternance, rentrée 2027.',
-	stack: { Backend: 'Node.js, TypeScript, C', DevOps: 'Docker, Linux, CI/CD', Réseau: 'VLAN, pare-feu, VPN mesh', 'En apprentissage': 'Kubernetes', 'Ce site': 'Astro, Cloudflare Workers' } as Record<string, string>,
+	stack: { Backend: 'Node.js, TypeScript, C', DevOps: 'Docker, Linux, CI/CD', Réseau: 'VLAN, iptables, VPN mesh', 'En apprentissage': 'Kubernetes', 'Ce site': 'Astro, Cloudflare Workers' } as Record<string, string>,
 	hunt: "Le point de départ est dans /humans.txt. Les flags se valident dans le terminal de la page d'accueil : unlock flag{...}",
 };
 
@@ -23,7 +23,7 @@ const en: typeof fr = {
 	next: 'What next: ',
 	help: ['noam.contact()   how to reach me', 'noam.stack()     what I use', 'noam.source()    the code of this site', 'noam.hunt()      three flags are hidden on the site'],
 	contact: 'contact@noamroger.dev - work-study, September 2027.',
-	stack: { Backend: 'Node.js, TypeScript, C', DevOps: 'Docker, Linux, CI/CD', Networking: 'VLAN, firewall, mesh VPN', Learning: 'Kubernetes', 'This site': 'Astro, Cloudflare Workers' },
+	stack: { Backend: 'Node.js, TypeScript, C', DevOps: 'Docker, Linux, CI/CD', Networking: 'VLAN, iptables, mesh VPN', Learning: 'Kubernetes', 'This site': 'Astro, Cloudflare Workers' },
 	hunt: 'It starts in /humans.txt. Flags are checked in the home page terminal: unlock flag{...}',
 };
 

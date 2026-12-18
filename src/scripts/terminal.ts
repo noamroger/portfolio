@@ -605,7 +605,7 @@ async function run(raw: string, shell: Shell, elevated = isRoot()): Promise<stri
 				`Commit:   ${commit || 'unknown'}`,
 				'Shell:    fake-zsh 0.2',
 				`Theme:    ${document.documentElement.dataset.theme ?? 'dark'}`,
-				'Homelab:  Proxmox, VLANs + firewall, Docker, mesh VPN',
+				'Homelab:  Proxmox, VLANs + iptables, Docker, mesh VPN',
 			].join('\n');
 		case 'git':
 			return `commit ${commit || 'unknown'} (HEAD -> main, origin/main)\nThe full log is public: https://github.com/noamroger/portfolio/commits/main`;

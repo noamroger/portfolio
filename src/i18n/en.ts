@@ -72,7 +72,7 @@ const en = {
 				{ key: 'codingSince', label: 'Coding since', value: '2019, self-taught' },
 				{ key: 'backend', label: 'Backend', value: 'Node.js · TypeScript · C' },
 				{ key: 'devops', label: 'DevOps', value: 'Docker · Linux · CI/CD' },
-				{ key: 'network', label: 'Networking', value: 'VLAN · firewall · VPN' },
+				{ key: 'network', label: 'Networking', value: 'VLAN · iptables · VPN' },
 				{ key: 'learning', label: 'Learning', value: 'Kubernetes' },
 			],
 			status: 'Looking for a work-study position, September 2027',
@@ -94,7 +94,7 @@ const en = {
 			{
 				title: 'Networking & systems',
 				description:
-					'My homelab is split into several VLANs, with firewall rules deciding what may cross from one to another: exposed services cannot see the rest of the network. Linux as a daily environment, virtual machines on Proxmox, and C down to sockets.',
+					'My homelab is split into several VLANs, with iptables rules on the Proxmox host deciding what may cross from one to another: exposed services cannot see the rest of the network. Linux as a daily environment, virtual machines on Proxmox, and C down to sockets.',
 			},
 		],
 		featuredTitle: 'A few projects',
@@ -117,7 +117,7 @@ const en = {
 		journey: [
 			'I started programming on my own in 2019 with Discord bots in Node.js. One of them, Gaulia Musique, was added to more than 800 servers. Then came more structured projects, built around APIs and databases.',
 			'I am now in my third year of a computer science degree in Le Mans, where I also work on systems programming in C. Alongside, I took an interest in what happens after the code: how a service is packaged, deployed and kept running. I containerise my projects with Docker, automate their deployments, run my machines on Linux and Proxmox, and I am learning Kubernetes.',
-			'The homelab also pulled me into networking. I segmented it into several VLANs, each with its own role, and the firewall filters what travels between them: if an exposed service is compromised, it cannot see the rest. Remote machines join it through a mesh VPN rather than open ports.',
+			'The homelab also pulled me into networking. I segmented it into several VLANs, each with its own role. Filtering happens on the Proxmox host itself, with no router VM: iptables rules, loaded when the interfaces come up from a post-up script in /etc/network/interfaces, decide what travels between the VLANs. If an exposed service is compromised, it cannot see the rest. Remote machines join it through a mesh VPN rather than open ports.',
 			'Next step: a work-study position from September 2027.',
 		],
 		approachTitle: 'How I work',
@@ -198,8 +198,8 @@ const en = {
 				imageAlt: 'Proxmox VE web interface: summary of a node with its containers and virtual machines',
 				title: 'Homelab',
 				description:
-					'My personal infrastructure running on Proxmox. The network is segmented into several VLANs, with a firewall filtering traffic between them, so that exposed services stay isolated from the rest. Services are containerized with Docker and deployed automatically behind a reverse proxy, and remote machines are linked by a mesh VPN. It is where I run my networking and DevOps experiments.',
-				tech: ['Proxmox', 'VLAN', 'Firewall', 'Mesh VPN', 'Docker', 'Reverse proxy'],
+					'My personal infrastructure running on Proxmox. The network is segmented into several VLANs, filtered by iptables rules on the host itself, so that exposed services stay isolated from the rest. Services are containerized with Docker and deployed automatically behind a reverse proxy, and remote machines are linked by a mesh VPN. It is where I run my networking and DevOps experiments.',
+				tech: ['Proxmox', 'VLAN', 'iptables', 'Mesh VPN', 'Docker', 'Reverse proxy'],
 			},
 			californyan: {
 				context: 'Hackathon · 2025',

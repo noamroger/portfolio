@@ -90,7 +90,7 @@ export const stackGroups = [
 	{ key: 'languages', items: ['TypeScript', 'Node.js', 'C', 'Java', 'PHP', 'Python'] },
 	{ key: 'data', items: ['PostgreSQL', 'MariaDB', 'MySQL'] },
 	{ key: 'infra', items: ['Docker', 'CI/CD', 'Linux', 'Proxmox', 'Cloudflare', 'Git'], learning: ['Kubernetes'] },
-	{ key: 'network', items: ['VLAN', 'Firewall', 'TCP/IP', 'DNS', 'Mesh VPN', 'Reverse proxy'] },
+	{ key: 'network', items: ['VLAN', 'iptables', 'TCP/IP', 'DNS', 'Mesh VPN', 'Reverse proxy'] },
 	{ key: 'web', items: ['Express', 'React', 'Astro'] },
 ] as const;
 
